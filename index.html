@@ -5,17 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>For Riah ❤️</title>
     <style>
-        :root {
-            --primary-pink: #ff4d6d;
-            --soft-pink: #ffb3c1;
-            --bg-gradient: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
-        }
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
         body {
             margin: 0;
             padding: 0;
@@ -23,105 +12,193 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
-            background: var(--bg-gradient);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #ffafbd;
+            font-family: -apple-system, sans-serif;
             overflow: hidden;
-            touch-action: none;
+            text-align: center;
         }
 
-        /* Floating Hearts Background */
-        .heart-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
+        /* The Envelope/Cover */
+        #envelope {
+            position: fixed;
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            z-index: 0;
+            background: #ff4d6d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: 0.5s ease-out;
+            color: white;
+            cursor: pointer;
         }
 
+        .heart-icon { font-size: 80px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 
+            0% { transform: scale(1); } 
+            50% { transform: scale(1.1); } 
+            100% { transform: scale(1); } 
+        }
+
+        /* Main Card */
         .card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 40px 25px;
-            border-radius: 35px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            text-align: center;
+            background: white;
             width: 90%;
-            max-width: 400px;
+            max-width: 380px;
+            padding: 30px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             position: relative;
             z-index: 10;
-            border: 2px solid white;
         }
 
         h1 {
-            color: var(--primary-pink);
-            font-size: 1.4rem;
-            line-height: 1.4;
-            margin-bottom: 10px;
-        }
-
-        .subtext {
-            color: #555;
-            font-size: 1.1rem;
-            font-weight: 600;
-            min-height: 50px;
+            font-size: 1.2rem;
+            color: #ff4d6d;
             margin-bottom: 20px;
+            line-height: 1.4;
         }
 
-        .btn-container {
+        .question {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        /* Buttons Area */
+        .btn-wrap {
+            height: 150px;
+            position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 20px;
-            height: 120px;
-            position: relative;
         }
 
         button {
-            border: none;
-            border-radius: 50px;
+            padding: 15px 35px;
             font-size: 1.2rem;
             font-weight: bold;
+            border: none;
+            border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.1s active;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
-        #yesBtn {
-            background-color: #2ec4b6;
-            color: white;
-            padding: 15px 40px;
-            z-index: 5;
-        }
-
-        #noBtn {
-            background-color: var(--primary-pink);
-            color: white;
-            padding: 12px 30px;
+        #yesBtn { background: #4CAF50; color: white; transition: 0.3s; }
+        
+        #noBtn { 
+            background: #ff4d6d; 
+            color: white; 
             position: absolute;
-            transition: all 0.15s ease-out;
-            z-index: 10;
+            transition: 0.1s;
         }
 
-        .hidden { display: none; }
+        .hidden { display: none !important; }
 
-        .success-content img {
+        #final-msg img {
             width: 100%;
-            max-width: 250px;
-            border-radius: 20px;
-            margin-top: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
         }
     </style>
 </head>
 <body>
 
-    <div class="heart-bg" id="heartBg"></div>
+    <div id="envelope" onclick="openCard()">
+        <div class="heart-icon">💌</div>
+        <h2>Riah, tap to open...</h2>
+    </div>
 
     <div class="card">
-        <div id="main-content">
-            <h1 id="heading">I love you Riah. <br>I'm sorry none of these weak ah dudes asked you, but you always my valentine. <br>Love you hoe. ❤️</h1>
-            <p class="subtext" id="statusText">Will you be my Valentine?</p>
+        <div id="ask-screen">
+            <h1>I love you Riah. I'm sorry none of these weak ah dudes asked you, but you always my valentine. Love you hoe. ❤️</h1>
+            <span class="question" id="main-q">Will you be my Valentine?</span>
             
-            <div class
+            <div class="btn-wrap">
+                <button id="yesBtn">YES</button>
+                <button id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <div id="final-msg" class="hidden">
+            <h1 style="font-size: 2rem;">PERIOD! 💅</h1>
+            <p>I knew you weren't a hater. See you then!</p>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlvU6gXnZHwnB3G/giphy.gif">
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById('envelope').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('envelope').classList.add('hidden');
+            }, 500);
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainQ = document.getElementById('main-q');
+        
+        const roasts = [
+            "Nice try, Riah. 😂",
+            "Slow down, girl.",
+            "Try again! 💀",
+            "You missed lol",
+            "Stop playing!",
+            "Wrong button..."
+        ];
+        let roastCount = 0;
+
+        // Make the NO button run away
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Change text to roast her
+            mainQ.innerText = roasts[roastCount % roasts.length];
+            roastCount++;
+
+            // Make YES button grow so she eventually has to click it
+            let currentScale = parseFloat(yesBtn.style.transform.replace('scale(', '')) || 1;
+            yesBtn.style.transform = `scale(${currentScale + 0.15})`;
+        }
+
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); });
+        noBtn.addEventListener('mouseover', moveNo);
+
+        // Success Action
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('ask-screen').classList.add('hidden');
+            document.getElementById('final-msg').classList.remove('hidden');
+            
+            // Celebration "Rain"
+            for(let i=0; i<30; i++) {
+                createHeart();
+            }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            heart.style.fontSize = '25px';
+            heart.style.zIndex = '1000';
+            document.body.appendChild(heart);
+
+            heart.animate([
+                { transform: 'translateY(0)', opacity: 1 },
+                { transform: 'translateY(100vh)', opacity: 0 }
+            ], { duration: 2000 + Math.random() * 3000 });
+        }
+    </script>
+</body>
+</html>
